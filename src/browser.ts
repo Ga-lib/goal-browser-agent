@@ -47,6 +47,7 @@ const LOOK = `(() => {
   const seen = new Set();
   const readable = (address) => { try { return decodeURI(address); } catch { return address; } };
   const add = (e) => {
+    if (!(e instanceof HTMLElement)) return; // Links inside drawings have no normal address or click.
     const box = e.getBoundingClientRect();
     const style = getComputedStyle(e);
     if (box.width < 4 || box.height < 4 || style.visibility === "hidden" || style.display === "none" || e.disabled) return;
@@ -61,7 +62,7 @@ const LOOK = `(() => {
     let detail = "";
     if (kind === "link") {
       if (/^(javascript|mailto|tel):/i.test(e.getAttribute("href"))) return;
-      const u = new URL(typeof e.href === 'string' ? e.href : e.href.baseVal, location.href);
+      const u = new URL(e.href);
       if (u.origin + u.pathname + u.search === location.origin + location.pathname + location.search && u.hash === "") return;
       detail = u.host === location.host ? readable(u.pathname + u.search + u.hash).slice(0, 90) : u.href.slice(0, 90);
       const key = label + detail;

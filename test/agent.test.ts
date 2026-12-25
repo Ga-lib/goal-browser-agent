@@ -119,7 +119,8 @@ describe("reading and acting on a page", () => {
     const view = await look(page as never);
     expect(view.items.map((i) => `${i.kind} ${i.label}`)).toEqual(expect.arrayContaining(["link Travel", "field Search books", "menu sort", "button Show hours"]));
     expect(view.items.some((i) => i.label === "Secret")).toBe(false);
-    expect(view.items.find((i) => i.label === "Odd link")?.detail).toBe("/odd%E0%A4%A"); // A link in a drawing, with a broken address.
+    expect(view.items.some((i) => i.label === "Odd link")).toBe(false); // A link inside a drawing.
+    expect(view.items.find((i) => i.label === "Broken address")!.detail).toBe("/sale%E0%A4%A");
     await open(page as never, `${shop.site.start}login`);
     expect((await look(page as never)).items.filter((i) => i.kind === "field")).toEqual([]);
   });

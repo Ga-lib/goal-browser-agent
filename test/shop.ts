@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 
 const books = [["Blue Rivers", 12, "travel"], ["Night Trains", 9, "travel"], ["Green Tables", 7, "food"]] as const;
-const page = (title: string, body: string) => `<!doctype html><title>${title}</title><nav><a href="/">Home</a> <a href="/travel">Travel</a> <a href="/food">Food</a> <a href="https://elsewhere.example/">Partner shop</a> <a href="/login">Account</a></nav><svg width="20" height="20"><a href="/odd%E0%A4%A"><text y="15">Odd link</text></a></svg><h1>${title}</h1>${body}`;
+const page = (title: string, body: string) => `<!doctype html><title>${title}</title><nav><a href="/">Home</a> <a href="/travel">Travel</a> <a href="/food">Food</a> <a href="https://elsewhere.example/">Partner shop</a> <a href="/login">Account</a></nav><svg width="20" height="20"><a href="/odd%E0%A4%A"><text y="15">Odd link</text></a></svg><a href="/sale%E0%A4%A">Broken address</a><h1>${title}</h1>${body}`;
 const list = (of: readonly (readonly [string, number, string])[]) => `<ul>${of.map(([n]) => `<li><a href="/book/${encodeURIComponent(n)}" target="_blank">${n}</a></li>`).join("")}</ul>`;
 
 export async function openShop() {
