@@ -72,7 +72,7 @@ function draw() {
   $("view").hidden = !run.steps.length;
   const step = run.steps[run.shown];
   if (!step) return;
-  const { page, decision, problem, check } = step;
+  const { page, decision } = step;
   $("address").textContent = page.url;
   const source = page.shot ? run.shots(page.shot) : null;
   if (source && $("shot").getAttribute("src") !== source) $("shot").src = source;
