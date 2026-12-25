@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayfinder: a browser agent that works until the goal is met</title>
+  <meta name="description" content="Give it a goal. It opens a real browser, reads each page, clicks, types and searches, and stops when a second model agrees that the goal is met.">
+  <meta property="og:title" content="Wayfinder">
+  <meta property="og:description" content="Give it a goal. Watch it find the way through real web pages.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#c6f543">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/vendor/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#goal">Skip to the goal box</a>
+  <div class="hero">
+    <header class="top"><a class="brand" href="/">Wayfinder</a><nav aria-label="Page"><a href="#how">How it works</a><a href="https://github.com/Ga-lib/goal-browser-agent">Code</a></nav></header>
+    <h1>Give it a goal. <br>It finds the way.</h1>
+    <form id="form">
+      <label class="where">Start at<select id="site" name="site"></select></label>
+      <label class="what">Goal<input id="goal" name="goal" minlength="8" maxlength="240" required></label>
+      <button type="submit" id="start">Go</button>
+    </form>
+    <div class="try" id="try" role="group" aria-label="Example goals"></div>
+  </div>
+
+  <main>
+    <section id="run" aria-labelledby="status">
+      <div class="bar"><h2 id="status" aria-live="polite">Ready</h2><button type="button" id="replay" class="small" hidden>Play again</button><button type="button" id="share" class="small" hidden>Copy link</button></div>
+      <p id="about">Press Go to open a real browser and watch it work.</p>
+      <div id="result"></div>
+      <div class="view" id="view" hidden>
+        <figure class="screen">
+          <div class="address"><span id="address"></span></div>
+          <div class="picture"><img id="shot" alt="" width="1280" height="800"><div id="box" hidden></div><p id="no-shot" hidden>No picture of this page</p></div>
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <div class="trail"><h3>The way so far</h3><ol id="steps"></ol></div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <div class="loop">
+        <article><h3>Look</h3><p>Every link, button and field on the page gets a number. The model reads the text and the numbered list, not the raw HTML.</p></article>
+        <article><h3>Choose</h3><p>The model picks one action: click, type, choose, scroll or go back. It also sees its own history, so it does not go in circles.</p></article>
+        <article><h3>Act</h3><p>A real Chrome does it. If the click fails or leads off the site, the agent hears why and tries another way.</p></article>
+        <article><h3>Check</h3><p>To finish, it must quote the page. Code checks that the quote is there. Then a second model decides if the goal is really met.</p></article>
+      </div>
+      <p class="fine">The demo stays on six public sites and never signs in, buys or fills in personal details. It has ten free browser minutes per day. On your own copy you choose the sites.</p>
+    </section>
+  </main>
+  <footer><p>Built by <a href="https://github.com/Ga-lib">Wakib Jahan Galib</a>. Pages in the pictures belong to their owners.</p></footer>
+</body>
+</html>
