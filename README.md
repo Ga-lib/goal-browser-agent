@@ -35,7 +35,7 @@ The run in the picture shows this. Wikipedia replaced its search box when it was
 | The quote is real and the checker agrees | Goal met |
 | 14 steps, 110 seconds or 3 rejected answers | Goal not met, with its last answer marked as not accepted |
 | The site cannot answer the goal | The agent gives up and says why |
-| The same action twice on the same page | Blocked, so it cannot go in circles |
+| The same action a third time on the same page | Blocked, so it cannot go in circles |
 
 ## Safety
 
