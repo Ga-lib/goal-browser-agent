@@ -37,7 +37,7 @@ const SYSTEM = `You control a web browser to reach a goal. You see one page at a
 
 Actions:
 - click: press the link or button with number "target".
-- type: write "text" into the field with number "target". Enter is pressed for you. Use this for search boxes.
+- type: write "text" into the element marked "field" with number "target". Enter is pressed for you. Use this for search boxes.
 - choose: pick the option "text" in the menu with number "target".
 - scroll_down, scroll_up, back.
 - finish: only when the goal is met. Put the full answer in "text" and copy a short piece of text from the CURRENT page that proves it into "quote", word for word.

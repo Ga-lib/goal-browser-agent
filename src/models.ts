@@ -2,9 +2,9 @@
 
 export const MODELS = {
   /** Decides every step. */
-  main: "@cf/google/gemma-4-26b-a4b-it",
+  main: "@cf/openai/gpt-oss-20b",
   /** Checks whether the goal is met, and takes over when the main model fails. A different family on purpose. */
-  backup: "@cf/openai/gpt-oss-20b",
+  backup: "@cf/google/gemma-4-26b-a4b-it",
 } as const;
 
 export type ModelName = keyof typeof MODELS;
@@ -33,14 +33,14 @@ export async function within<T>(ms: number, work: Promise<T>, what = "The model"
 }
 
 /** Asks for JSON that follows a schema. Throws when the call fails, is late or cannot be read. */
-export async function askJson<T>(ai: ModelRunner, name: ModelName, system: string, user: string, schema: object, timeout = 20_000): Promise<T> {
+export async function askJson<T>(ai: ModelRunner, name: ModelName, system: string, user: string, schema: object, timeout = 12_000): Promise<T> {
   let result: { choices?: { message?: { content?: string } }[] };
   try {
     result = (await within(timeout, ai.run(MODELS[name], {
       messages: [{ role: "system", content: system }, { role: "user", content: user }],
       max_tokens: 700,
       temperature: 0,
-      ...(name === "backup" ? { reasoning_effort: "low" } : { chat_template_kwargs: { enable_thinking: false } }),
+      ...(MODELS[name].includes("gpt-oss") ? { reasoning_effort: "low" } : { chat_template_kwargs: { enable_thinking: false } }),
       response_format: { type: "json_schema", json_schema: { name: "reply", schema } },
     }))) as typeof result;
   } catch (error) {

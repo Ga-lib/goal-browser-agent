@@ -2,7 +2,7 @@
 import type { Page } from "@cloudflare/puppeteer";
 import { belongsTo, type Site } from "./sites.ts";
 
-export const VIEW = { width: 1100, height: 760 };
+export const VIEW = { width: 1280, height: 800 };
 
 export interface Item {
   n: number;
@@ -45,32 +45,35 @@ const LOOK = `(() => {
   const clean = (t) => (t || "").replace(/\\s+/g, " ").trim();
   const items = [];
   const seen = new Set();
-  for (const e of document.querySelectorAll("a[href], button, input, textarea, select, [role=button], [role=link], summary")) {
+  const readable = (address) => { try { return decodeURI(address); } catch { return address; } };
+  const add = (e) => {
     const box = e.getBoundingClientRect();
     const style = getComputedStyle(e);
-    if (box.width < 4 || box.height < 4 || style.visibility === "hidden" || style.display === "none" || e.disabled) continue;
-    if (e.closest("[aria-hidden=true]")) continue;
+    if (box.width < 4 || box.height < 4 || style.visibility === "hidden" || style.display === "none" || e.disabled) return;
+    if (e.closest("[aria-hidden=true]")) return;
     const tag = e.tagName.toLowerCase();
     const type = (e.type || "").toLowerCase();
-    if (tag === "input" && ["hidden", "password", "file", "email", "tel"].includes(type)) continue;
+    if (tag === "input" && ["hidden", "password", "file", "email", "tel"].includes(type)) return;
     const isField = tag === "textarea" || (tag === "input" && !["submit", "button", "checkbox", "radio", "image", "reset"].includes(type));
     const kind = tag === "select" ? "menu" : isField ? "field" : tag === "a" ? "link" : "button";
     const label = clean(e.getAttribute("aria-label") || (isField || tag === "select" ? (e.labels && e.labels[0] && e.labels[0].innerText) || e.placeholder || e.name : e.innerText || e.value || e.title || (e.querySelector("img") && e.querySelector("img").alt))).slice(0, 90);
-    if (!label) continue;
+    if (!label) return;
     let detail = "";
     if (kind === "link") {
-      if (/^(javascript|mailto|tel):/i.test(e.getAttribute("href"))) continue;
-      const u = new URL(e.href);
-      if (u.origin + u.pathname + u.search === location.origin + location.pathname + location.search && u.hash === "") continue;
-      detail = u.host === location.host ? decodeURI(u.pathname + u.search + u.hash).slice(0, 90) : u.href.slice(0, 90);
+      if (/^(javascript|mailto|tel):/i.test(e.getAttribute("href"))) return;
+      const u = new URL(typeof e.href === 'string' ? e.href : e.href.baseVal, location.href);
+      if (u.origin + u.pathname + u.search === location.origin + location.pathname + location.search && u.hash === "") return;
+      detail = u.host === location.host ? readable(u.pathname + u.search + u.hash).slice(0, 90) : u.href.slice(0, 90);
       const key = label + detail;
-      if (seen.has(key)) continue;
+      if (seen.has(key)) return;
       seen.add(key);
     }
     if (kind === "field") detail = clean(e.value).slice(0, 60);
     if (kind === "menu") detail = [...e.options].map((o) => clean(o.text)).slice(0, 20).join(" | ");
     items.push({ e, kind, label, detail, box: { x: Math.round(box.x), y: Math.round(box.y), w: Math.round(box.width), h: Math.round(box.height) } });
-  }
+  };
+  // One odd element must not hide the rest of the page.
+  for (const e of document.querySelectorAll("a[href], button, input, textarea, select, [role=button], [role=link], summary")) try { add(e); } catch { /* Skip it. */ }
   items.forEach((item, i) => { item.n = i + 1; item.e.setAttribute("data-way", String(i + 1)); delete item.e; });
   const height = Math.max(document.documentElement.scrollHeight, 1);
   return { url: location.href, title: document.title, text: (document.body ? document.body.innerText : "").slice(0, 200000), items, scroll: { at: Math.round((scrollY / innerHeight) * 10) / 10 + 1, pages: Math.max(1, Math.round((height / innerHeight) * 10) / 10) } };

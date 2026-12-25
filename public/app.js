@@ -19,7 +19,7 @@ const EXAMPLES = {
   einstein: ["quotes", "Find out where and when Albert Einstein was born", "Where was Einstein born?"],
   zip: ["python", "Find what happens in zip() when strict=True and the inputs have different lengths", "What does zip(strict=True) do?"],
 };
-const VIEW = { width: 1100, height: 760 };
+const VIEW = { width: 1280, height: 800 };
 
 let run = null; // What is on screen.
 let ticket = 0; // A new run or replay cancels the one before it.

@@ -25,7 +25,7 @@ form select, form input { display: block; width: 100%; border: 0; background: no
 
 .view { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; margin-top: 1.4rem; border: var(--edge); background: var(--sheet); }
 .screen { border-right: var(--edge); min-width: 0; } .address { border-bottom: var(--edge); padding: .55rem .9rem; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--paper); }
-.picture { position: relative; aspect-ratio: 1100 / 760; background: #e3e9d3; overflow: hidden; } .picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; } #no-shot { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); }
+.picture { position: relative; aspect-ratio: 1280 / 800; background: #e3e9d3; overflow: hidden; } .picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; } #no-shot { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); }
 #box { position: absolute; border: 4px solid var(--ink); outline: 4px solid var(--lime); box-shadow: 0 0 0 200vmax rgb(15 58 43 / .28); min-width: 14px; min-height: 14px; }
 figcaption { border-top: var(--edge); padding: .8rem .9rem; min-height: 5.1rem; } figcaption strong { display: block; }
 .trail { display: flex; flex-direction: column; min-width: 0; position: relative; } .trail h3 { font-size: 1.05rem; padding: .5rem .9rem; border-bottom: var(--edge); background: var(--paper); } #steps { list-style: none; overflow: auto; flex: 1 1 0; min-height: 20rem; }
