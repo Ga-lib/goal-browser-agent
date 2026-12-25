@@ -14,10 +14,10 @@ function h(tag, props = {}, ...children) {
 
 const SITES = { books: "Books to Scrape", wikipedia: "Wikipedia", quotes: "Quotes to Scrape", python: "Python docs", mdn: "MDN Web Docs", hackernews: "Hacker News" };
 const EXAMPLES = {
-  poem: ["books", "Find the price of the book A Light in the Attic and how many copies are in stock", "Price and stock of a book"],
   dhaka: ["wikipedia", "Find the year in which the University of Dhaka was founded", "When was the University of Dhaka founded?"],
   einstein: ["quotes", "Find out where and when Albert Einstein was born", "Where was Einstein born?"],
   zip: ["python", "Find what happens in zip() when strict=True and the inputs have different lengths", "What does zip(strict=True) do?"],
+  poem: ["books", "Find the price of the book A Light in the Attic and how many copies are in stock", "Price and stock of a book"],
 };
 const VIEW = { width: 1280, height: 800 };
 
@@ -170,6 +170,14 @@ function pick(key) {
   $("goal").value = goal;
   mark(key);
   if (saved[key]) show(saved[key], savedShots(key), "A saved run. Press Go to do it live.");
+  else {
+    ticket++;
+    run = null;
+    $("status").textContent = "Ready";
+    $("about").textContent = "Press Go to open a real browser and watch it work.";
+    $("result").replaceChildren();
+    for (const id of ["view", "replay", "share"]) $(id).hidden = true;
+  }
 }
 const mark = (key) => document.querySelectorAll("#try button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === key)));
 
