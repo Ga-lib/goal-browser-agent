@@ -1,0 +1,43 @@
+{
+  "name": "goal-browser-agent",
+  "version": "1.0.0",
+  "description": "Wayfinder: give it a goal and it moves through real web pages until the goal is met.",
+  "license": "MIT",
+  "author": "Wakib Jahan Galib",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ga-lib/goal-browser-agent.git"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "assets": "node scripts/copy-assets.mjs",
+    "dev": "npm run assets && wrangler dev",
+    "types": "wrangler types",
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "build": "npm run assets && wrangler deploy --dry-run --outdir dist",
+    "deploy": "npm run assets && wrangler deploy",
+    "check:live": "node scripts/live-check.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/puppeteer": "^3.0.0",
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
