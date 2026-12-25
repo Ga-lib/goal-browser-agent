@@ -161,7 +161,9 @@ export async function act(page: Page, action: Exclude<Action, { type: "finish" }
   if (action.type === "type") {
     if (item.kind !== "field") throw new ActionError(`Element ${item.n} is a ${item.kind}. You can only type into a field.`);
     await page.focus(`[data-way="${item.n}"]`);
-    await page.evaluate(`document.querySelector('[data-way="${item.n}"]').value = ""`);
+    // Some sites swap the field for a richer one when it gets focus, so the text goes to whatever has focus now.
+    const ready = await page.evaluate(`(() => { const f = document.activeElement; if (!f || !("value" in f)) return false; f.value = ""; return true; })()`);
+    if (!ready) throw new ActionError("The field did not accept the cursor. Try again.");
     await page.keyboard.type(action.text.slice(0, 120));
     await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 4000 }).catch(() => undefined), page.keyboard.press("Enter")]);
   } else if (action.type === "choose") {

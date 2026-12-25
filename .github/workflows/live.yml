@@ -7,6 +7,9 @@ on:
       goals:
         description: Goals to run, separated by commas
         default: poem
+      save:
+        description: "Instead of new runs, print finished ones to keep as examples (name=run id, separated by commas)"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -19,6 +22,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node scripts/live-check.mjs https://wayfinder.xahangalib19.workers.dev "$GOALS"
+      - if: inputs.save != ''
+        run: node scripts/save-runs.mjs https://wayfinder.xahangalib19.workers.dev "$SAVE"
+        env:
+          SAVE: ${{ inputs.save }}
+      - if: inputs.save == ''
+        run: node scripts/live-check.mjs https://wayfinder.xahangalib19.workers.dev "$GOALS"
         env:
           GOALS: ${{ inputs.goals || 'poem,dhaka' }}

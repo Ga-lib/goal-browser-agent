@@ -1,8 +1,6 @@
 // Gives the live agent real goals and checks the answers.
-// Usage: node scripts/live-check.mjs https://wayfinder.xahangalib19.workers.dev poem,dhaka [folder for the pictures]
-import { mkdirSync, writeFileSync } from "node:fs";
-
-const [base, chosen = "poem", folder] = process.argv.slice(2);
+// Usage: node scripts/live-check.mjs https://wayfinder.xahangalib19.workers.dev poem,dhaka
+const [base, chosen = "poem"] = process.argv.slice(2);
 const tasks = {
   poem: ["books", "Find the price of the book A Light in the Attic and how many copies are in stock", /51\.77[^]*22|22[^]*51\.77/],
   dhaka: ["wikipedia", "Find the year in which the University of Dhaka was founded", /1921/],
@@ -10,7 +8,6 @@ const tasks = {
   zip: ["python", "Find what happens in zip() when strict=True and the inputs have different lengths", /ValueError/],
 };
 let failed = 0;
-const saved = {};
 
 for (const [i, key] of chosen.split(",").entries()) {
   if (i) await new Promise((r) => setTimeout(r, 31_000)); // The site allows two runs per minute.
@@ -28,13 +25,7 @@ for (const [i, key] of chosen.split(",").entries()) {
   }
   const [, end] = events.at(-1);
   console.log(JSON.stringify(end));
-  if (end.outcome !== "met" || !expected.test(end.answer)) { failed++; continue; }
-  if (folder) {
-    mkdirSync(`${folder}/shots`, { recursive: true });
-    for (const [, e] of events) if (e.type === "page" && e.shot) writeFileSync(`${folder}/shots/${key}-${e.shot}.jpg`, Buffer.from(await (await fetch(`${base}/api/runs/${id}/shots/${e.shot}`)).arrayBuffer()));
-    saved[key] = { goal, site, at: new Date().toISOString(), events };
-  }
+  if (end.outcome !== "met" || !expected.test(end.answer)) failed++;
 }
-if (folder) writeFileSync(`${folder}/runs.json`, JSON.stringify(saved));
 console.log(`\n${failed} failed.`);
 if (failed) process.exitCode = 1;
